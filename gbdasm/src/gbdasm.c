@@ -323,6 +323,10 @@ int main(int argc, char *argv[]){
 	printf("LD A, (HL-)\n");
 	pc++;
 	break;
+      case 0x3B:
+	printf("DEC SP\n");
+	pc++;
+	break;
       case 0x3C:
 	printf("INC A\n");
 	pc++;
@@ -380,6 +384,10 @@ int main(int argc, char *argv[]){
 	printf("LD C, C\n");
 	pc++;
 	break;
+      case 0x4B:
+	printf("LD C, E\n");
+	pc++;
+	break;
       case 0x4C:
 	printf("LD C, H\n");
 	pc++;
@@ -430,6 +438,10 @@ int main(int argc, char *argv[]){
 	break;
       case 0x58:
 	printf("LD E, B\n");
+	pc++;
+	break;
+      case 0x59:
+	printf("LD E, C\n");
 	pc++;
 	break;
       case 0x5B:
@@ -496,8 +508,16 @@ int main(int argc, char *argv[]){
 	printf("LD L, D\n");
 	pc++;
 	break;
+      case 0x6B:
+	printf("LD L, E\n");
+	pc++;
+	break;
       case 0x6C:
 	printf("LD L, H\n");
+	pc++;
+	break;
+      case 0x6D:
+	printf("LD L, L\n");
 	pc++;
 	break;
       case 0x6E:
@@ -526,6 +546,10 @@ int main(int argc, char *argv[]){
 	break;
       case 0x74:
 	printf("LD (HL), H\n");
+	pc++;
+	break;
+      case 0x75:
+	printf("LD (HL), L\n");
 	pc++;
 	break;
       case 0x77:
@@ -608,6 +632,10 @@ int main(int argc, char *argv[]){
 	printf("ADC A, D\n");
 	pc++;
 	break;
+      case 0x8B:
+	printf("ADC A, E\n");
+	pc++;
+	break;
       case 0x8C:
 	printf("ADC A, H\n");
 	pc++;
@@ -666,6 +694,10 @@ int main(int argc, char *argv[]){
 	break;
       case 0xA1:
 	printf("AND A, C\n");
+	pc++;
+	break;
+      case 0xA3:
+	printf("AND A, E\n");
 	pc++;
 	break;
       case 0xA4:
@@ -905,12 +937,25 @@ int main(int argc, char *argv[]){
 	printf("LDH (C), A\n");
 	pc++;
 	break;
+      case 0xE3:
+	printf(" - \n");
+	pc++;
+	break;
+      case 0xE4:
+	printf(" - \n");
+	pc++;
+	break;
       case 0xE5:
 	printf("PUSH HL\n");
 	pc++;
 	break;
       case 0xE6:
 	printf("AND A, %02X\n", rom[pc + 1]);
+	pc++;
+	pc++;
+	break;
+      case 0xE8:
+	printf("ADD SP, $%02X\n", rom[pc + 1]);
 	pc++;
 	pc++;
 	break;
@@ -922,6 +967,10 @@ int main(int argc, char *argv[]){
 	printf("LD ($%02X%02X), A\n", rom[pc + 2], rom[pc + 1]);
 	pc++;
 	pc++;
+	pc++;
+	break;
+      case 0xEC:
+	printf(" - \n");
 	pc++;
 	break;
       case 0xEE:
@@ -942,8 +991,16 @@ int main(int argc, char *argv[]){
 	printf("POP AF\n");
 	pc++;
 	break;
+      case 0xF2:
+	printf("LDH A, (C)\n");
+	pc++;
+	break;
       case 0xF3:
 	printf("DI\n");
+	pc++;
+	break;
+      case 0xF4:
+	printf(" - \n");
 	pc++;
 	break;
       case 0xF5:
@@ -958,6 +1015,11 @@ int main(int argc, char *argv[]){
 	printf("RST $30\n");
 	pc++;
 	break;
+      case 0xF8:
+	printf("LD HL, SP + $%02X\n", rom[pc + 1]);
+	pc++;
+	pc++;
+	break;
       case 0xFA:
 	printf("LD A, ($%02X%02X)\n", rom[pc + 2], rom[pc + 1]);
 	pc++;
@@ -969,6 +1031,10 @@ int main(int argc, char *argv[]){
 	pc++;
 	break;
       case 0xFC:
+	printf(" - \n");
+	pc++;
+	break;
+      case 0xFD:
 	printf(" - \n");
 	pc++;
 	break;
