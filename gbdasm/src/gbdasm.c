@@ -7,7 +7,7 @@
 #include "romloader.h"
 #include "validpath.h"
 
-#define FLAGNUMBER 1
+#define FLAGNUMBER 3
 #define MAXFLAGLEN 3
 
 int main(int argc, char *argv[]){
@@ -17,9 +17,11 @@ int main(int argc, char *argv[]){
     return 1;
   }
 
-  const char flags[FLAGNUMBER][MAXFLAGLEN] = {"-v"};
+  const char flags[FLAGNUMBER][MAXFLAGLEN] = {"-v", "-h", "-c"};
 
   bool verbose_flag = false;
+  bool hex_flag = false;
+  bool counter_flag = false;
 
   bool end_flag = false;
 
@@ -32,6 +34,14 @@ int main(int argc, char *argv[]){
           
           if (strcmp(argv[i],flags[0]) == 0) {
             verbose_flag = true;
+          }
+
+          if (strcmp(argv[i],flags[1]) == 0) {
+            hex_flag = true;
+          }
+
+          if (strcmp(argv[i], flags[2]) == 0) {
+            counter_flag = true;
           }
 
         }
@@ -69,8 +79,17 @@ int main(int argc, char *argv[]){
   size_t pc = 0;
   
   while(!end_flag && pc <= rom_size) {
-    printf("PC : %04lX\tHEX : %02X\t", pc, rom[pc]); 
-    switch (rom[pc]) {
+  //printf("PC : %04lX\tHEX : %02X\t", pc, rom[pc]);} 
+
+  if (counter_flag) {
+    printf("PC : %04lX\t", pc);
+  }
+
+  if (hex_flag) {
+    printf("HEX : %02X\t", rom[pc]);
+  }  
+
+  switch (rom[pc]) {
       case 0x00:
 	printf("NOP\n");
 	pc++;
@@ -205,6 +224,7 @@ int main(int argc, char *argv[]){
       case 0x1E:
 	printf("LD E, $%02X\n", rom[pc + 1]);
 	pc++;
+  pc++;
 	break;
       case 0x1F:
 	printf("RRA\n");
@@ -917,8 +937,34 @@ int main(int argc, char *argv[]){
 	pc++;
 	break;
       case 0xCB:
-	printf("PREFIX\n");
+	printf("PREFIX $%02X\n", rom[pc + 1]);
 	pc++;
+
+  switch (rom[pc]) {
+
+    case 0x07:
+      printf("RLC A\n");
+      pc++;
+      break;
+    case 0x1A:
+      printf("RR D\n");
+      pc++;
+      break;
+    case 0x1B:
+      printf("RR E\n");
+      pc++;
+      break;
+    case 0x27:
+      printf("SLA A\n");
+      pc++;
+      break;
+    default:
+      printf("$%02X Opcode not mapped\n", rom[pc]);
+      pc++;
+      break;
+
+  }
+
 	break;
       case 0xCC:
 	printf("CALL Z, $%02X%02X\n", rom[pc + 2], rom[pc + 1]);
@@ -1114,6 +1160,7 @@ int main(int argc, char *argv[]){
       case 0xF6:
 	printf("OR A, $%02X\n", rom[pc + 1]);
 	pc++;
+  pc++;
 	break;
       case 0xF7:
 	printf("RST $30\n");
